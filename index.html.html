@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabrielly Galdino — Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F6F1;
+    --ink:#1C1B29;
+    --muted:#84806f;
+    --line:#E4E1D6;
+    --code:#2E6F5E;
+    --content:#B23A63;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,246,241,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px;}
+  .brand{font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:0.02em;}
+  .brand b{font-weight:500;}
+  .navlinks{display:flex;gap:26px;font-size:14px;}
+  .navlinks a{text-decoration:none;color:var(--muted);transition:color .15s;}
+  .navlinks a:hover{color:var(--ink);}
+
+  /* HERO */
+  header.hero{padding:88px 0 56px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;color:var(--muted);
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--code);display:inline-block;}
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(40px,7vw,64px);
+    line-height:1.04;
+    margin:0 0 18px;
+    letter-spacing:-0.01em;
+  }
+  h1 em{font-style:italic;color:var(--content);}
+  .lede{font-size:18px;color:#3c3a4a;max-width:540px;margin:0 0 34px;}
+  .locrow{font-size:14px;color:var(--muted);margin-bottom:34px;}
+
+  .toggle{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;}
+  .toggle button{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    border:none;background:transparent;
+    padding:9px 18px;border-radius:999px;cursor:pointer;
+    color:var(--muted);transition:all .18s;
+  }
+  .toggle button.active{background:var(--ink);color:#fff;}
+  .toggle button[data-f="code"].active{background:var(--code);}
+  .toggle button[data-f="content"].active{background:var(--content);}
+
+  section{padding:52px 0;border-top:1px solid var(--line);}
+  .kicker{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);margin:0 0 22px;text-transform:uppercase;letter-spacing:.06em;}
+
+  /* SOBRE */
+  .sobre-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;}
+  .sobre-grid p{font-size:16px;color:#3c3a4a;margin:0 0 14px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;}
+  .chip{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;
+    border:1px solid var(--line);background:var(--card);
+    padding:6px 12px;border-radius:7px;color:#3c3a4a;
+  }
+
+  /* PROJETOS */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:24px;display:flex;flex-direction:column;gap:10px;
+    transition:transform .18s, box-shadow .18s;
+  }
+  .card:not(.empty):hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(28,27,41,.25);}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    width:fit-content;padding:4px 10px;border-radius:6px;
+    text-transform:uppercase;letter-spacing:.04em;
+  }
+  .tag.code{background:rgba(46,111,94,.1);color:var(--code);}
+  .tag.content{background:rgba(178,58,99,.1);color:var(--content);}
+  .card h3{margin:0;font-family:'Fraunces',serif;font-weight:500;font-size:19px;}
+  .card p{margin:0;font-size:14px;color:var(--muted);}
+  .card.empty{border-style:dashed;align-items:flex-start;justify-content:center;min-height:150px;}
+  .card.empty p{font-size:13.5px;}
+
+  /* EXPERIENCIA */
+  .exp{display:flex;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);}
+  .exp:last-child{border-bottom:none;}
+  .exp .when{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted);width:110px;flex-shrink:0;padding-top:2px;}
+  .exp h4{margin:0 0 4px;font-size:16px;font-weight:600;}
+  .exp span.place{color:var(--muted);font-weight:400;}
+  .exp p{margin:0;font-size:14px;color:#3c3a4a;}
+
+  /* CONTATO */
+  footer{padding:60px 0 70px;}
+  footer h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(30px,5vw,42px);margin:0 0 14px;}
+  .contact-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px;}
+  .contact-links a{
+    text-decoration:none;font-size:14px;font-family:'IBM Plex Mono',monospace;
+    border:1px solid var(--line);background:var(--card);
+    padding:11px 18px;border-radius:9px;display:inline-flex;align-items:center;gap:8px;
+    transition:border-color .15s, transform .15s;
+  }
+  .contact-links a:hover{border-color:var(--ink);transform:translateY(-2px);}
+  .fine{font-size:12.5px;color:var(--muted);margin-top:40px;}
+
+  @media (max-width:640px){
+    .sobre-grid{grid-template-columns:1fr;}
+    .grid{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><b>GG</b>/melo</div>
+    <div class="navlinks">
+      <a href="#sobre">Sobre</a>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow"><span class="dot"></span>Disponível para oportunidades</div>
+  <h1>Gabrielly<br>Galdino <em>de Melo</em></h1>
+  <p class="lede">Estudante de Engenharia de Software transitando entre código e criação — construindo interfaces de um lado, conteúdo do outro.</p>
+  <div class="locrow">São João de Meriti, RJ</div>
+  <div class="toggle" id="toggle">
+    <button data-f="all" class="active">Tudo</button>
+    <button data-f="code">&lt;/&gt; Código</button>
+    <button data-f="content">✎ Conteúdo</button>
+  </div>
+</header>
+
+<section id="sobre">
+  <div class="wrap sobre-grid">
+    <div>
+      <p class="kicker">Sobre</p>
+      <p>Estou no começo da minha jornada em Engenharia de Software, com atenção especial para front-end — gosto de design "claro e limpo" e de construir coisas que fazem sentido pra quem usa.</p>
+      <p>Hoje produzo conteúdo para redes sociais na equipe de marketing dos cursos de tecnologia da minha faculdade, e já passei por atendimento ao cliente e apoio administrativo no negócio da família. Estou estudando HTML, CSS e JavaScript por conta própria (FreeCodeCamp e Bradesco Escola Virtual).</p>
+    </div>
+    <div>
+      <p class="kicker">Habilidades</p>
+      <div class="chips">
+        <span class="chip">HTML</span>
+        <span class="chip">CSS</span>
+        <span class="chip">JavaScript (aprendendo)</span>
+        <span class="chip">Git / GitHub</span>
+        <span class="chip">Canva</span>
+        <span class="chip">Pacote Office</span>
+        <span class="chip">Atendimento ao cliente</span>
+        <span class="chip">Organização</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trabalhos">
+  <div class="wrap">
+    <p class="kicker">Trabalhos</p>
+    <div class="grid" id="grid">
+      <div class="card empty" data-cat="code">
+        <span class="tag code">Código</span>
+        <h3>Primeiro projeto a caminho</h3>
+        <p>Este espaço vai ganhar um projeto real em breve — um site pequeno, feito do zero.</p>
+      </div>
+      <div class="card empty" data-cat="content">
+        <span class="tag content">Conteúdo</span>
+        <h3>Primeira arte a caminho</h3>
+        <p>Em breve: peças e posts criados por mim para redes sociais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <p class="kicker">Experiência</p>
+
+    <div class="exp">
+      <div class="when">2026 — atual</div>
+      <div>
+        <h4>Equipe de Marketing <span class="place">— Cursos de Tecnologia, UVA</span></h4>
+        <p>Produção de conteúdo e publicações para Instagram, divulgando os cursos de tecnologia da faculdade.</p>
+      </div>
+    </div>
+
+    <div class="exp">
+      <div class="when">2022 — 2023</div>
+      <div>
+        <h4>Apoio Administrativo e Design <span class="place">— Dipello / Brasil Waxing</span></h4>
+        <p>Atendimento a clientes, organização administrativa e criação de materiais gráficos para divulgação da marca.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="wrap">
+    <p class="kicker">Contato</p>
+    <h2>Vamos conversar?</h2>
+    <p class="lede" style="margin-bottom:0;">Aberta a oportunidades em tecnologia, marketing de conteúdo ou áreas administrativas.</p>
+    <div class="contact-links">
+      <a href="mailto:Gabriellygaldino289@gmail.com">✉ E-mail</a>
+      <a href="https://www.linkedin.com/in/gabrielly-galdino-de-melo-662a5432b" target="_blank" rel="noopener">in LinkedIn</a>
+      <a href="https://github.com/brielly-web" target="_blank" rel="noopener">&lt;/&gt; GitHub</a>
+    </div>
+    <p class="fine">São João de Meriti, RJ · Disponível para deslocamento</p>
+  </div>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('#toggle button');
+  const cards = document.querySelectorAll('#grid .card');
+  buttons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      buttons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.f;
+      cards.forEach(c=>{
+        c.style.display = (f==='all' || c.dataset.cat===f) ? 'flex' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
